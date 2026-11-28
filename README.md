@@ -1,12 +1,7 @@
-# Operating Systems 
-
+# Operating Systems
 ## Project Description
 
 This project demonstrates basic Operating Systems concepts using C programming and Linux commands. It covers process creation using `fork()`, managing background processes, stopping and resuming processes, linking multiple C files, and understanding how programs are loaded and their shared libraries are used.
-
-It is intended for Computer Science students who are learning Operating Systems and want to practice process management, compilation, linking, and loading in a Linux environment.
-
-Based on Lab 5 of CSE233 (Operating Systems), Faculty of Computer Science & Engineering, Alamein University.
 
 ## Features and Exercises
 
@@ -21,7 +16,7 @@ Based on Lab 5 of CSE233 (Operating Systems), Faculty of Computer Science & Engi
 
 ## Requirements
 
-- A Linux environment 
+- A Linux environment (Ubuntu, Debian, WSL, or a virtual machine)
 - `gcc` (GNU Compiler Collection)
 - `make`
 - `ldd` (pre-installed on most Linux systems)
@@ -34,35 +29,37 @@ sudo apt install gcc make
 
 ## How to Compile and Run Using the Makefile
 
-Build all programs:
+Build all programs with one command:
 
 ```bash
 make
 ```
 
-Or build and run one at a time:
+This runs the three `gcc` commands in the Makefile:
 
 ```bash
-make process_creation && ./process_creation   # Exercise 1
-make output_program && ./output_program       # Exercise 5
-make simple_program && ./simple_program       # Exercise 6
+gcc process_creation.c -o process_creation
+gcc file1.c file2.c -o output_program
+gcc simple_program.c -o simple_program
+```
+
+Run the programs:
+
+```bash
+./process_creation    # Exercise 1
+./output_program      # Exercise 5
+./simple_program      # Exercise 6
 ```
 
 List the shared libraries used by `simple_program` (Exercise 6):
 
 ```bash
-make ldd
-```
-
-Remove compiled files:
-
-```bash
-make clean
+ldd simple_program
 ```
 
 ### Shell commands for Exercises 2 to 4
 
-These exercises are done directly in the terminal, so they have no Makefile target:
+These exercises are done directly in the terminal, so they are not part of the Makefile:
 
 ```bash
 sleep 300 &              # start a background process
@@ -77,12 +74,10 @@ kill -CONT <PID>         # resume the process
 
 ```
 .
-├── Makefile              # build rules (make, make ldd, make clean)
+├── Makefile              # builds all three programs with `make`
 ├── process_creation.c    # Exercise 1: fork()
 ├── file1.c               # Exercise 5: defines hello()
 ├── file2.c               # Exercise 5: main() calls hello()
 ├── simple_program.c      # Exercise 6: program inspected with ldd
 └── README.md
 ```
-
-
