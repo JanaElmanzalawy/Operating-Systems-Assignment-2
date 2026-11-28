@@ -1,0 +1,77 @@
+Operating Systems - Assignment 2
+
+PART 1: THE CODE EXAMPLES FROM LAB 5
+
+Exercise 1:
+
+  fork() create a new process that is a copy of the calling process. The original process is called Mother and the new process is called child
+   if pid=0 then its a child process
+   if pid>0 then its a mother process
+   anything else then the fork failed 
+ 
+  from each process we use getpid() to show each process's own pid.
+
+Exercise 2:
+
+  sleep 300 &
+  jobs
+  "&" tells the shell to run the command in the background  
+  "sleep 300" just waits 300 seconds. 
+  "jobs" lists the background jobs of the current shell
+
+Exercise 3:
+
+  ps aux | grep sleep   lists all processes, filters sleep processes and shows the process pid.
+  kill <PID>            stops the process
+  ps aux | grep sleep   run again to verify the sleep process is gone.
+
+Exercise 4:
+
+  kill -STOP <PID>   the process is stops but is not killed and keeps its memory.
+  kill -CONT <PID>   the process continues from where it
+                    
+Exercise 5:
+
+  file1.c defines hello() which prints "Hello from file1!".
+
+  file2.c only declare hello() ("void hello();") and calls it from main().
+  Each file is compiled separately into an object file. file2.o contains an
+  unresolved reference to hello; the linker finds the definition in file1.o
+  and connects them, producing one executable:
+      gcc file1.c file2.c -o output_program
+      ./output_program       
+
+  Task: if file1.c is changed only file1 needs recompiling, and
+  after relinking the executable prints the new text file2.c is untouched.
+
+  If hello() is removed or misspelled in file1.c, linking fails with
+  "undefined reference to hello" an error from the linker, not the
+  compiler, because each file compiled fine on its own.
+
+Exercise 6:
+
+  It prints one line with printf. It is compiled with gcc and inspected with ldd.
+ Output of "ldd simple_program":
+      linux-vdso.so.1             (virtual kernel library for fast syscalls)
+      libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6   (the C library: printf)
+      /lib64/ld-linux-x86-64.so.2 (the dynamic loader/linker itself)
+
+  Task: the shared libraries loaded at run time are libc.so.6 (which
+  provides printf) and the dynamic loader ld-linux-x86-64.so.2, plus the
+  kernel-provided linux-vdso.so.1. Addresses differ on every run .
+
+
+PART 2: what is the job of the Linker?
+
+1.Combines the object files.
+2.Connects function calls to their actual definitions.
+3.Resolves references between different files.
+4.Produces the final executable file.
+
+PART 3: what is the job of the Loader?
+
+After the Linker creates the executable file, the Loader:
+1. Loads the executable: Places the program into RAM.
+2. Allocates memory: Provides the memory space needed by the program.
+3. Loads required libraries: Makes the necessary shared libraries available.
+4. Starts execution: Transfers control to the program's starting point so the CPU can execute it.
