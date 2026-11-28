@@ -1,4 +1,4 @@
-# Operating Systems Lab 5: Process Management, Linker and Loader
+# Operating Systems 
 
 ## Project Description
 
