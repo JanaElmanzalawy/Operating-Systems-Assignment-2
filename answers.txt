@@ -1,6 +1,4 @@
-Operating Systems - Assignment 2
-
-PART 1: THE CODE EXAMPLES FROM LAB 5
+PART 1: The code from lab5
 
 Exercise 1:
 
